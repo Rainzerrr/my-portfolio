@@ -44,7 +44,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines1.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -52,7 +52,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines3.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -60,7 +60,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines2.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -68,7 +68,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines4.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -76,7 +76,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines8.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -84,7 +84,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines9.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -92,7 +92,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines5.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -100,7 +100,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines4.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>
@@ -108,7 +108,7 @@ const HomepageIntroBackground = () => {
         <Image
           className="homepage__background__codelines-image"
           src="/codelines7.svg"
-          alt="background home"
+          alt=""
           fill
         />
       </div>

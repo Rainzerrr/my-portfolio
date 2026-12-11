@@ -11,6 +11,11 @@ export interface ProjectProps {
   nbPeople: number;
   time: string;
   technologies: { icon: string; label: string }[];
+  /**
+   * "web" : bouton « Projet déployé » si deployedUrl, sinon « Temporairement indisponible ».
+   * "non-web" : projet non déployable sur le web (ex. application Java).
+   */
+  platform: "web" | "non-web";
   deployedUrl?: string;
   repoUrl?: string;
   variant: "emphasized" | "default";
@@ -30,7 +35,7 @@ const data: DataProps = {
         { label: "Backend", variant: "tertiary", color: "purple" },
       ],
       imageUrl: "/mockups/fruitandgo_mockup.png",
-      imageAlt: "Image de présentation du projet fruit and go",
+      imageAlt: "projects.fruit&go.imageAlt",
       nbPeople: 1,
       time: "projects.fruit&go.time",
       technologies: [
@@ -38,6 +43,7 @@ const data: DataProps = {
         { icon: "css_3", label: "SCSS" },
       ],
       variant: "emphasized",
+      platform: "web",
       repoUrl: "https://github.com/Rainzerrr/fruit-and-go-demo",
       features: [
         {
@@ -94,7 +100,7 @@ const data: DataProps = {
         { label: "UX/UI Design", variant: "tertiary", color: "blue" },
       ],
       imageUrl: "/mockups/fountain_finder_mockup.png",
-      imageAlt: "Image de présentation du projet Fountain Finder",
+      imageAlt: "projects.fountain_finder.imageAlt",
       nbPeople: 1,
       time: "projects.fountain_finder.time",
       technologies: [
@@ -104,6 +110,7 @@ const data: DataProps = {
       repoUrl: "https://github.com/Rainzerrr/fountain-finder",
       deployedUrl: "https://fountain-finder.vercel.app/",
       variant: "default",
+      platform: "web",
       features: [
         {
           title: "projects.fountain_finder.feature1.title",
@@ -160,6 +167,7 @@ const data: DataProps = {
       imageUrl: "/mockups/vibe_mockup.png",
       imageAlt: "projects.vibe.imageAlt",
       variant: "default",
+      platform: "web",
       nbPeople: 6,
       time: "projects.vibe.time",
       repoUrl: "https://github.com/Rainzerrr/vibe",
@@ -225,7 +233,7 @@ const data: DataProps = {
       description: "projects.g3d.description",
       badges: [{ label: "Frontend", variant: "tertiary", color: "green" }],
       imageUrl: "/mockups/g3d_mockup.png",
-      imageAlt: "Image de présentation du projet fruit and go",
+      imageAlt: "projects.g3d.imageAlt",
       nbPeople: 1,
       time: "projects.g3d.time",
       technologies: [
@@ -233,6 +241,7 @@ const data: DataProps = {
         { icon: "css_3", label: "SCSS" },
       ],
       variant: "emphasized",
+      platform: "web",
       repoUrl: "https://github.com/Rainzerrr/g3d-proof-of-concept",
       deployedUrl: "https://g3d-poc.vercel.app/",
       features: [
@@ -276,7 +285,7 @@ const data: DataProps = {
         { label: "UX/UI Design", variant: "tertiary", color: "blue" },
       ],
       imageUrl: "/mockups/worknest_mockup.png",
-      imageAlt: "Image de présentation du projet fruit and go",
+      imageAlt: "projects.worknest.imageAlt",
       nbPeople: 2,
       time: "projects.worknest.time",
       technologies: [
@@ -284,6 +293,7 @@ const data: DataProps = {
         { icon: "css_3", label: "SCSS" },
       ],
       variant: "default",
+      platform: "web",
       repoUrl: "https://github.com/Rainzerrr/worknest",
       deployedUrl: "https://worknest-map.vercel.app/",
       features: [
@@ -345,8 +355,8 @@ const data: DataProps = {
       time: "projects.splendor.time",
       technologies: [{ icon: "java", label: "Java 23, Zen 6 " }],
       variant: "default",
+      platform: "non-web",
       repoUrl: "https://github.com/Rainzerrr/splendor",
-      deployedUrl: "",
       features: [
         {
           title: "projects.splendor.feature1.title",

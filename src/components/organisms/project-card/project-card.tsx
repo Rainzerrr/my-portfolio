@@ -62,7 +62,7 @@ const ProjectCard: FC<ProjectCardProps> = ({
       )}
     >
       <div className="project-card__image">
-        <Image src={imageUrl} alt={imageAlt} fill quality={100} />
+        <Image src={imageUrl} alt={t(imageAlt)} fill quality={100} />
       </div>
 
       <div className="project-card__infos-button">

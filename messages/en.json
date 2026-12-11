@@ -25,13 +25,16 @@
     "title": "My achievements"
   },
   "project-details": {
-    "person": "person",
+    "person": "{count, plural, one {person} other {people}}",
     "buttons": {
       "return": "Go back",
       "deployed": "Deployed project",
-      "repository": "Repository"
+      "repository": "Repository",
+      "unavailable": "Temporarily unavailable",
+      "not-web": "Not a web project"
     },
-    "suggestions-title": "Other projects"
+    "suggestions-title": "Other projects",
+    "link-copied": "Page link copied successfully!"
   },
   "projects": {
     "card": {
@@ -252,13 +255,12 @@
   "presentation": {
     "fullname": "Rayan Ainouche",
     "position": "Fullstack developer",
-    "location": "Paris, Île-de-france",
+    "location": "Paris, Île-de-France",
     "phone": "07 61 54 34 37",
     "profile": {
       "title": "Profile.",
       "description": "Passionate web developer with three years of experience, I am currently seeking a new apprenticeship opportunity in Fullstack development starting in September 2025. This would be part of my engineering program at ESIEE Paris, where I specialize in computer science, design, architecture, and development, for a duration of two years."
     },
-
     "experience": {
       "nav-label": "Experiences",
       "capgemini": {
@@ -339,6 +341,12 @@
       "interest2": "Dedicated to sports",
       "interest3": "Web development"
     },
-    "download-button-label": "Download my CV in PDF"
+    "download-button-label": "Download my CV in PDF",
+    "picture-alt": "Photo of Rayan Ainouche"
+  },
+  "metadata": {
+    "site-name": "My E-portfolio",
+    "home": "Home",
+    "projects": "My projects"
   }
 }

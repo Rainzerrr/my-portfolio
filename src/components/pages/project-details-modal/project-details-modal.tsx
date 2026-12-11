@@ -10,6 +10,7 @@ import { useRouter } from "@/i18n/routing";
 import useSnackbar from "@/hooks/useSnackbar";
 import Snackbar from "@/components/molecules/snackbar/snackbar";
 import "./project-details-modal.scss";
+import { useTranslations } from "next-intl";
 
 interface ProjectDetailsModalProps extends ProjectDetailsProps {
   setIsModalOpen: Dispatch<React.SetStateAction<boolean>>;
@@ -19,6 +20,7 @@ const ProjectDetailsModal: FC<ProjectDetailsModalProps> = (props) => {
   const { setIsModalOpen } = props;
   const { isSnackbarOpen, snackBarText, showSnackbar } = useSnackbar();
   const { push } = useRouter();
+  const t = useTranslations();
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard
@@ -66,7 +68,7 @@ const ProjectDetailsModal: FC<ProjectDetailsModalProps> = (props) => {
                   copyToClipboard(
                     `https://rayan-ainouche.dev/project-details/${props.title}`
                   );
-                  showSnackbar("Lien de la page copié avec succès !");
+                  showSnackbar(t("project-details.link-copied"));
                 }}
                 theme="primary"
                 shape="circle"

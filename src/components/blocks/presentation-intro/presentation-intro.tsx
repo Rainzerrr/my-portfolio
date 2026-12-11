@@ -15,7 +15,7 @@ const PresentationIntro = () => {
           <Image
             className="presentation-intro__image"
             src="/CV_picture.png"
-            alt="CV picture"
+            alt={t("presentation.picture-alt")}
             fill
             quality={100}
           />

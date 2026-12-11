@@ -41,7 +41,7 @@ const Icon: FC<IconProps> = ({
       )}
       {isIconImage && (
         <div className="icon-image-wrapper">
-          <Image src={name} alt="icon" fill sizes="40px" quality={100} />
+          <Image src={name} alt="" fill sizes="40px" quality={100} />
         </div>
       )}
     </div>

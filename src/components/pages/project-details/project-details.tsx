@@ -35,6 +35,7 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
   imageUrl,
   imageAlt,
   technologies,
+  platform,
   deployedUrl,
   repoUrl,
   features,
@@ -43,6 +44,13 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
   const { isSnackbarOpen, snackBarText, showSnackbar } = useSnackbar();
   const { push } = useRouter();
   const t = useTranslations();
+  const deployButtonLabel =
+    platform === "non-web"
+      ? "project-details.buttons.not-web"
+      : deployedUrl
+        ? "project-details.buttons.deployed"
+        : "project-details.buttons.unavailable";
+
   const renderBadges = (badge: BadgeProps) => {
     return <Badge key={badge.label} {...badge} />;
   };
@@ -73,7 +81,7 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
     <div
       className={classNames(
         "project-details",
-        isModal && "project-details--modal"
+        isModal && "project-details--modal",
       )}
     >
       <PortfolioPage>
@@ -106,7 +114,7 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
                       theme="secondary"
                       onClick={() => {
                         copyToClipboard(window.location.href);
-                        showSnackbar("Lien de la page copié avec succès !");
+                        showSnackbar(t("project-details.link-copied"));
                       }}
                     />
                   )}
@@ -122,8 +130,8 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
                         <div className="project-details__nb-persons">
                           <Icon name="person" size="XS" />
                           <p className="project-details__context-label">
-                            {nbPeople} {t("project-details.person")}
-                            {nbPeople > 1 ? "s" : ""}
+                            {nbPeople}{" "}
+                            {t("project-details.person", { count: nbPeople })}
                           </p>
                         </div>
 
@@ -144,18 +152,16 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
               </div>
               <div className="project-details__infos__buttons">
                 <Button
-                  label={
-                    deployedUrl
-                      ? "project-details.buttons.deployed"
-                      : "project-details.buttons.unavailable"
-                  }
+                  label={deployButtonLabel}
                   rightIcon="laptop"
                   theme="primary"
                   shape="rounded"
                   size="L"
-                  disabled={!deployedUrl}
+                  disabled={platform === "non-web" || !deployedUrl}
                   fullWidth
-                  onClick={() => deployedUrl && push(deployedUrl)}
+                  onClick={() =>
+                    platform === "web" && deployedUrl && push(deployedUrl)
+                  }
                 />
                 <Button
                   label="project-details.buttons.repository"
@@ -172,7 +178,7 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
               <Image
                 className="project-details__main-image"
                 src={imageUrl}
-                alt={imageAlt}
+                alt={t(imageAlt)}
                 fill
               />
             </div>

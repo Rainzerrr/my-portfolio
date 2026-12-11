@@ -14,7 +14,7 @@ export const generateMetadata = async ({
   const projectData: ProjectDetailsProps | undefined = data.projectDetails.find(
     (project) => {
       return project.title == decodeURIComponent(params.projectId);
-    },
+    }
   );
   if (!projectData) redirect("/404");
   const t = await getTranslations({ locale: params.locale });
@@ -34,7 +34,7 @@ const page = ({ params }: { params: { projectId: string } }) => {
   };
 
   const projectData = retrieveProjectDetailsProps(
-    decodeURIComponent(projectId || ""),
+    decodeURIComponent(projectId || "")
   );
   if (projectData) return <ProjectDetails {...projectData} />;
   redirect("/404");

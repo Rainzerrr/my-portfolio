@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import Image from "next/image";
+import LoadingImage from "@/components/atoms/loading-image/loading-image";
 import React, { FC } from "react";
 import "./project-feature.scss";
 import { useTranslations } from "next-intl";
@@ -29,11 +29,11 @@ const ProjectFeature: FC<ProjectFeatureProps> = ({
         <p className="project-feature__desc">{t(desc)}</p>
       </div>
       <div className="project-feature__image-wrapper">
-        <Image
+        <LoadingImage
           className="project-feature__image"
           src={imageUrl}
           alt={t(imageAlt)}
-          fill
+          sizes="(min-width: 680px) 640px, 100vw"
         />
       </div>
     </div>

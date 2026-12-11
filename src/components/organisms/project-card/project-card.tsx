@@ -1,10 +1,9 @@
 "use client";
 import React, { CSSProperties, FC } from "react";
 import Badge, { BadgeProps } from "@/components/molecules/badge/badge";
-import Image from "next/image";
+import LoadingImage from "@/components/atoms/loading-image/loading-image";
 import Button, { ButtonProps } from "@/components/molecules/button/button";
 import classNames from "classnames";
-import useWidth from "@/hooks/useWidth";
 import { Link, useRouter } from "@/i18n/routing";
 import { ProjectProps } from "@/app/[locale]/data";
 import "./project-card.scss";
@@ -32,26 +31,27 @@ const ProjectCard: FC<ProjectCardProps> = ({
   style,
   onClick = () => null,
 }) => {
-  const { isOnDesktop } = useWidth();
   const { push } = useRouter();
   const t = useTranslations();
   const renderProjectCardBadges = (badge: BadgeProps) => {
     return <Badge key={badge.label} {...badge} />;
   };
 
-  const Component = isOnDesktop ? "div" : Link;
-
+  // Toujours le même élément (un lien) : changer de balise après l'hydratation
+  // détruisait la carte et rechargeait son image. Sur desktop, le clic ouvre
+  // la modale ; sur mobile, il navigue vers la page du projet.
   return (
-    <Component
+    <Link
       style={style}
       href={redirectUrl}
       onClick={(e) => {
         const clickedElement = e.target as HTMLElement;
-        if (
-          isOnDesktop &&
-          clickedElement.tagName !== "BUTTON" &&
-          clickedElement.closest(".project-card__button")?.tagName !== "BUTTON"
-        ) {
+        if (clickedElement.closest(".project-card__button")) {
+          e.preventDefault(); // le bouton gère lui-même la navigation
+          return;
+        }
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+          e.preventDefault();
           onClick();
         }
       }}
@@ -62,7 +62,15 @@ const ProjectCard: FC<ProjectCardProps> = ({
       )}
     >
       <div className="project-card__image">
-        <Image src={imageUrl} alt={t(imageAlt)} fill quality={100} />
+        <LoadingImage
+          src={imageUrl}
+          alt={t(imageAlt)}
+          sizes={
+            variant === "emphasized"
+              ? "(min-width: 680px) 50vw, 100vw"
+              : "(min-width: 1024px) 25vw, 320px"
+          }
+        />
       </div>
 
       <div className="project-card__infos-button">
@@ -84,7 +92,7 @@ const ProjectCard: FC<ProjectCardProps> = ({
           onClick={() => push(redirectUrl)}
         />
       </div>
-    </Component>
+    </Link>
   );
 };
 

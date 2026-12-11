@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import LoadingImage from "@/components/atoms/loading-image/loading-image";
 import LinkedInButton from "@/components/molecules/linkedin-button/linkedin-button";
 import GitHubButton from "@/components/molecules/github-button/github-button";
 import Icon from "@/components/atoms/icon/icon";
@@ -12,12 +12,12 @@ const PresentationIntro = () => {
     <div className="presentation-intro">
       <div className="presentation-intro__infos">
         <div className="presentation-intro__image-wrapper">
-          <Image
+          <LoadingImage
             className="presentation-intro__image"
             src="/CV_picture.png"
             alt={t("presentation.picture-alt")}
-            fill
-            quality={100}
+            sizes="100px"
+            priority
           />
         </div>
         <div className="presentation-intro__infos__text">

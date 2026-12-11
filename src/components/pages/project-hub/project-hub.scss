@@ -22,6 +22,8 @@
   .project-card {
     opacity: 0;
     animation: fadeInCard 0.5s ease-in-out forwards;
+    order: var(--card-order);
+    animation-delay: calc(var(--card-order) * 0.4s);
   }
 }
 
@@ -32,6 +34,11 @@
 }
 
 @media screen and (min-width: $breakpoint-medium) {
+  .project-hub__cards .project-card {
+    order: var(--card-order-desktop);
+    animation-delay: calc(var(--card-order-desktop) * 0.4s);
+  }
+
   .project-hub {
     display: flex;
     flex-direction: column;

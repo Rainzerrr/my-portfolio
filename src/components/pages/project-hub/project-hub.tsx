@@ -1,8 +1,7 @@
 "use client";
-import React, { FC } from "react";
+import React, { CSSProperties, FC } from "react";
 import ProjectCard from "@/components/organisms/project-card/project-card";
 import PortfolioPage from "@/components/wrappers/portfolio-page/portfolio-page";
-import useWidth from "@/hooks/useWidth";
 import useProjectModal from "@/hooks/useProjectModal";
 import ProjectDetailsModal from "../project-details-modal/project-details-modal";
 import { useTranslations } from "next-intl";
@@ -14,7 +13,6 @@ interface ProjectHubProps {
 }
 
 const ProjectHub: FC<ProjectHubProps> = ({ projectCards }) => {
-  const { isOnDesktop } = useWidth();
   const {
     currentProject,
     isProjectDetailsModalOpen,
@@ -46,17 +44,20 @@ const ProjectHub: FC<ProjectHubProps> = ({ projectCards }) => {
     return 0;
   };
   const renderProjectCard = (projectCard: ProjectProps, index: number) => {
-    const cardIndex = cardOrderDisplayForDesktop(index);
-    const order = isOnDesktop ? cardIndex : index;
+    const desktopOrder = cardOrderDisplayForDesktop(index);
     return (
       <ProjectCard
         key={projectCard.title + projectCard.variant}
         {...projectCard}
         redirectUrl={`/project-details/${projectCard.title}`}
-        style={{
-          order: order,
-          animationDelay: `${0.4 * order}s`,
-        }}
+        // Ordre mobile / desktop choisi en CSS (media query) : pas de
+        // réorganisation des cartes après l'hydratation.
+        style={
+          {
+            "--card-order": index,
+            "--card-order-desktop": desktopOrder,
+          } as CSSProperties
+        }
         button={{
           shape: projectCard.variant === "emphasized" ? "rounded" : "circle",
           size: "M",

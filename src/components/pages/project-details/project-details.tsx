@@ -4,7 +4,7 @@ import Badge, { BadgeProps } from "@/components/molecules/badge/badge";
 import PortfolioPage from "@/components/wrappers/portfolio-page/portfolio-page";
 import Button from "@/components/molecules/button/button";
 import MainProjects from "@/components/blocks/main-projects/main-projects";
-import Image from "next/image";
+import LoadingImage from "@/components/atoms/loading-image/loading-image";
 import Icon from "@/components/atoms/icon/icon";
 import TechnologyIconText, {
   TechnologyIconTextProps,
@@ -81,7 +81,7 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
     <div
       className={classNames(
         "project-details",
-        isModal && "project-details--modal",
+        isModal && "project-details--modal"
       )}
     >
       <PortfolioPage>
@@ -175,11 +175,12 @@ const ProjectDetails: FC<ProjectDetailsProps> = ({
               </div>
             </div>
             <div className="project-details__main-image-wrapper">
-              <Image
+              <LoadingImage
                 className="project-details__main-image"
                 src={imageUrl}
                 alt={t(imageAlt)}
-                fill
+                sizes="(min-width: 680px) 520px, 100vw"
+                priority
               />
             </div>
           </div>
